@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224317-9483-WisemanA328959DivisorCountBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define the integer-valued sequence\n\n$$a(n)=\\tau(n)-2-(\\Omega(n)-1)\\omega(n).$$\n\nThe conjecture asserts that $a(1)=-1$ and that $a(n)\\ge 0$ for every integer $n\\ge 2$.",
+          "title": "Wiseman’s divisor-count conjecture in OEIS A328959",
+          "value": "This problem gives a uniform lower bound for the number of positive divisors in terms of the total and distinct prime-factor counts, with the exact exceptional term at one."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，定义整数数列\n\n$$a(n)=\\tau(n)-2-(\\Omega(n)-1)\\omega(n).$$\n\n猜想断言 $a(1)=-1$，且对每个整数 $n\\ge 2$ 都有 $a(n)\\ge 0$。",
+          "title": "OEIS A328959 中 Wiseman 的约数个数下界猜想",
+          "value": "本题用计重质因子总数和不同质因子个数给出正约数个数的统一下界，并确定首项的例外值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A328959, Comments, first and only comment. The entry title gives the sequence definition, Offset gives the starting index, and Author gives the attribution and date.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the conjecture in 2019 and credited Mats Granvik with the idea for the sequence. The Trureturing blueprint records a Lean proof of nonnegativity from two onward.",
+        "revision": "27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
+        "sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080"
+      },
+      "state": "preparing",
+      "target_digest": "ef7bea3a2ab95d01c8ede43b038aa83795e5689c99317d1fb9eea0c7c7e3c6d0"
+    }
+  }
 }
