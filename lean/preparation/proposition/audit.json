@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one there is one positive divisor and there are zero prime factors of either kind. The product contributes zero, so the expression evaluates to negative one.",
+      "clause": "divisor-count-expression",
+      "conclusion": "The integer expression subtracts two and then the product of the distinct prime count with one less than the multiplicity count. Casting the three counts before arithmetic preserves integer subtraction.",
+      "definitions": "ArithmeticFunction.sigma at exponent zero counts positive divisors, cardFactors counts prime factors with multiplicity, and cardDistinctFactors counts distinct prime factors. These represent OEIS A000005, A001222, and A001221 in that order.",
+      "dependencies": "The target imports Mathlib NumberTheory ArithmeticFunction Misc for the arithmetic functions. The products, casts, and differences in the local function use integer arithmetic.",
+      "hypotheses": "The definition is used at one and at each index at least two, which together give the positive indices fixed by the offset. The expression applies to primes and composites alike.",
+      "nonvacuity": "The local function is evaluated at one and appears throughout the universal branch, whose range contains two. The definition therefore contributes to both proof obligations.",
+      "quantifiers": "The source defines the expression at each positive index. The Lean local function accepts natural numbers and is evaluated by the proposition only at positive indices.",
+      "scope_and_credit": "The sequence definition comes from the OEIS A328959 entry under Gus Wiseman. The entry credits Mats Granvik with its idea. The frozen manuscript uses conventional notation for the two prime factor counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one, the sole divisor is one and the distinct prime factor count is zero. The correction term is zero and subtracting two from one gives negative one.",
+      "clause": "exception-at-one",
+      "conclusion": "The first conjunct requires exact equality to negative one. This preserves the numerical value explicitly given in the OEIS Comments field.",
+      "definitions": "The Lean expression at one uses the same divisor count, multiplicity count, and distinct prime count defined in the local integer sequence.",
+      "dependencies": "This clause uses the integer sequence in the target and the standard divisor and prime factor functions at one. The fixed Blueprint Definition 1.1 identifies the same expression.",
+      "hypotheses": "The equality is unconditional at the fixed index one, which belongs to the source domain. The bound in the second conjunct serves the later indices.",
+      "nonvacuity": "The target demands evidence of the equality directly as a conjunct. Its truth depends on evaluating the sequence at the specified index.",
+      "quantifiers": "The first conjunct fixes the single index one. The OEIS offset starts at one and the Comments clause assigns that term the value negative one.",
+      "scope_and_credit": "The first-term value belongs to the OEIS statement. The Trureturing theorem starts at two, and the proposed proof supplies the value at one by evaluating the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality applies starting at two and includes that index. At one the equality conjunct governs the value, and the OEIS offset excludes zero.",
+      "clause": "nonnegative-from-two",
+      "conclusion": "The Lean consequent places zero on the lesser side of a weak inequality. It requires a nonnegative term and permits the zero values allowed by the original wording.",
+      "definitions": "The term in the comparison is the integer-valued local sequence from the definition clause. Lean compares its value to integer zero.",
+      "dependencies": "The target statement uses the imported arithmetic functions and the usual natural and integer orders. The fixed Trureturing Theorem 1.2 supplies the inequality in the proposed proof.",
+      "hypotheses": "The antecedent is the lower bound of two on the natural index. The source Comments statement applies to all indices after the first with no upper bound.",
+      "nonvacuity": "The lower bound is satisfied at two and every subsequent natural number. The implication gives an inequality for an infinite sequence of eligible indices.",
+      "quantifiers": "Lean quantifies over every natural number and retains exactly those at least two through the implication. This is the set of integer indices after the OEIS first term.",
+      "scope_and_credit": "The nonnegativity claim is from the A328959 Comments field. Theorem 1.2 proves this universal branch. The A320632 Crossrefs claim separately classifies indices with strictly positive values.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d77273ef769a88785c3bb87e3b4a3a3c46ea06adc25964eac3b8a295d6408d38",
+  "repository": "lean4human/L4H-20261210-224317-9483-WisemanA328959DivisorCountBound",
+  "reviewer_operation": "site-review-925FSbV1hgcvUgVqpF6z_OHAvNKjdZL6yhoAj7l9gNY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The name and Offset of OEIS A328959 determine the integer expression at every positive index. Its single Comments conjecture specifies the value negative one at the first index and nonnegativity at every subsequent index. The frozen Lean proposition uses the corresponding divisor and prime factor functions and includes both obligations. The separate Crossrefs conjecture asks for the indices of strictly positive terms and has its own source coordinate.",
+  "source_digest": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080",
+  "target_id": "proposition"
+}
