@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\tau(n)-2-(\\Omega(n)-1)\\omega(n).$$",
+      "id": "divisor-count-expression",
+      "lean_fragment": "let a (n : ℕ) : ℤ :=\n    (ArithmeticFunction.sigma 0 n : ℤ) - 2 -\n      ((ArithmeticFunction.cardFactors n : ℤ) - 1) *\n        (ArithmeticFunction.cardDistinctFactors n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(1)=-1$",
+      "id": "exception-at-one",
+      "lean_fragment": "a 1 = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that $a(n)\\ge 0$ for every integer $n\\ge 2$",
+      "id": "nonnegative-from-two",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → 0 ≤ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the integer-valued sequence, requires its first term to equal negative one, and requires every later term to be nonnegative.",
+      "credit": "Gus Wiseman posed the conjecture in OEIS A328959 in 2019 and credited Mats Granvik with the idea for the sequence. The Trureturing Blueprint gives a proof of nonnegativity from the second term onward. Evaluating its definition at one gives the exceptional first term.",
+      "motivation": "The conjecture relates the number of positive divisors to the total and distinct counts of prime factors. It gives a uniform lower bound from the second term onward and specifies the exceptional first term.",
+      "statement": "For each positive integer $n$, define the integer-valued sequence\n\n$$a(n)=\\tau(n)-2-(\\Omega(n)-1)\\omega(n).$$\n\nThe conjecture asserts that $a(1)=-1$ and that $a(n)\\ge 0$ for every integer $n\\ge 2$.",
+      "title": "Wiseman’s divisor-count conjecture in OEIS A328959"
+    },
+    "zh": {
+      "contribution": "形式化目标定义了一个整数值数列，要求首项等于负一，并要求从第二项起每一项都为非负数。",
+      "credit": "Gus Wiseman 于 2019 年在 OEIS A328959 提出猜想，并注明数列构想来自 Mats Granvik。Trureturing 的蓝图给出了从第二项起的非负性证明。把首项下标代入其中的定义即可求出首项。",
+      "motivation": "这个猜想把正约数个数与计重质因子个数及不同质因子个数联系起来，从第二项起给出统一的下界，并确定首项的例外值。",
+      "statement": "对每个正整数 $n$，定义整数数列\n\n$$a(n)=\\tau(n)-2-(\\Omega(n)-1)\\omega(n).$$\n\n猜想断言 $a(1)=-1$，且对每个整数 $n\\ge 2$ 都有 $a(n)\\ge 0$。",
+      "title": "OEIS A328959 中 Wiseman 的约数个数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224317-9483-WisemanA328959DivisorCountBound",
+  "review_scope": {
+    "boundary_cases": "The first index has its own exact value, and the universal inequality starts at two. Index zero lies outside the source sequence.",
+    "correspondence": {
+      "conclusion": "The target combines the exact value negative one at the first index with a weak lower bound of zero on all later terms.",
+      "correspondence": "The integers used for the sequence values preserve the two subtractions. The source first term and universal nonnegativity statement correspond to the two conjuncts in Lean.",
+      "definitions": "The target uses the zero exponent divisor sum for the divisor count, the total prime factor count for the source omega, and the distinct prime factor count for the source nu.",
+      "hypotheses": "The source sequence is indexed by positive integers. Lean asserts the first case explicitly and quantifies over natural numbers at least two for the remainder.",
+      "reviewer": "site-review-925FSbV1hgcvUgVqpF6z_OHAvNKjdZL6yhoAj7l9gNY",
+      "scope": "The target covers the complete Comments conjecture. The Crossrefs conjecture concerning which indices have strictly positive terms is separately recorded at its OEIS location.",
+      "source_statement": "OEIS A328959 defines the sequence in its title, starts the index at one in Offset, and states in Comments that all terms are nonnegative except for the first term, whose value is negative one."
+    },
+    "dependencies": "The target depends on the Mathlib arithmetic function definitions for divisor counts and prime factor counts. The later proof references the fixed Trureturing declaration for the universal branch.",
+    "domains": "The sequence index ranges over positive integers in the source and the two Lean obligations use exactly the corresponding natural indices. The sequence values are integers.",
+    "nonvacuity": "The equality imposes a direct requirement at one. Every natural number from two onward satisfies the hypothesis of the universal branch, including the boundary index two.",
+    "preparer": "site-publication-27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
+    "reviewer": "site-review-925FSbV1hgcvUgVqpF6z_OHAvNKjdZL6yhoAj7l9gNY",
+    "source_sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080",
+    "target_digest": "ef7bea3a2ab95d01c8ede43b038aa83795e5689c99317d1fb9eea0c7c7e3c6d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A328959, Comments, first and only comment. The entry title gives the sequence definition, Offset gives the starting index, and Author gives the attribution and date.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the conjecture in 2019 and credited Mats Granvik with the idea for the sequence. The Trureturing blueprint records a Lean proof of nonnegativity from two onward.",
+    "revision": "27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
+    "sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080"
+  },
+  "source_digest": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080",
+  "sources": {
+    "README.md": {
+      "sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℤ :=\n    (ArithmeticFunction.sigma 0 n : ℤ) - 2 -\n      ((ArithmeticFunction.cardFactors n : ℤ) - 1) *\n        (ArithmeticFunction.cardDistinctFactors n : ℤ)\n  a 1 = -1 ∧ ∀ n : ℕ, 2 ≤ n → 0 ≤ a n\n",
+    "state": "preparing",
+    "target_digest": "ef7bea3a2ab95d01c8ede43b038aa83795e5689c99317d1fb9eea0c7c7e3c6d0"
+  },
+  "target_id": "proposition"
+}

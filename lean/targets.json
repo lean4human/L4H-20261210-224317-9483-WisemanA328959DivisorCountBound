@@ -24,6 +24,30 @@
           "value": "本题用计重质因子总数和不同质因子个数给出正约数个数的统一下界，并确定首项的例外值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index has its own exact value, and the universal inequality starts at two. Index zero lies outside the source sequence.",
+        "correspondence": {
+          "conclusion": "The target combines the exact value negative one at the first index with a weak lower bound of zero on all later terms.",
+          "correspondence": "The integers used for the sequence values preserve the two subtractions. The source first term and universal nonnegativity statement correspond to the two conjuncts in Lean.",
+          "definitions": "The target uses the zero exponent divisor sum for the divisor count, the total prime factor count for the source omega, and the distinct prime factor count for the source nu.",
+          "hypotheses": "The source sequence is indexed by positive integers. Lean asserts the first case explicitly and quantifies over natural numbers at least two for the remainder.",
+          "reviewer": "site-review-925FSbV1hgcvUgVqpF6z_OHAvNKjdZL6yhoAj7l9gNY",
+          "scope": "The target covers the complete Comments conjecture. The Crossrefs conjecture concerning which indices have strictly positive terms is separately recorded at its OEIS location.",
+          "source_statement": "OEIS A328959 defines the sequence in its title, starts the index at one in Offset, and states in Comments that all terms are nonnegative except for the first term, whose value is negative one."
+        },
+        "dependencies": "The target depends on the Mathlib arithmetic function definitions for divisor counts and prime factor counts. The later proof references the fixed Trureturing declaration for the universal branch.",
+        "domains": "The sequence index ranges over positive integers in the source and the two Lean obligations use exactly the corresponding natural indices. The sequence values are integers.",
+        "evidence": {
+          "audit_sha256": "b60778e943f12adf4bac6336dbdeb1d5fa0ab4dd7146b50937a02a26cf957f4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d77273ef769a88785c3bb87e3b4a3a3c46ea06adc25964eac3b8a295d6408d38"
+        },
+        "nonvacuity": "The equality imposes a direct requirement at one. Every natural number from two onward satisfies the hypothesis of the universal branch, including the boundary index two.",
+        "preparer": "site-publication-27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
+        "reviewer": "site-review-925FSbV1hgcvUgVqpF6z_OHAvNKjdZL6yhoAj7l9gNY",
+        "source_sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080",
+        "target_digest": "ef7bea3a2ab95d01c8ede43b038aa83795e5689c99317d1fb9eea0c7c7e3c6d0"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "27952be1224cd9f79d2f8ecfac3fc4bae08b6b0e",
         "sha256": "179c09ad27ae065c6c01773a4aeeadf804e4f37fff6a1bf19baba67681ecd080"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef7bea3a2ab95d01c8ede43b038aa83795e5689c99317d1fb9eea0c7c7e3c6d0"
     }
   }
